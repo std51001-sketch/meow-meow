@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MEOW MEOW 🐾 Cat Paradise</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff3f7;color:#765466;font-family:system-ui,sans-serif}
+header{text-align:center;padding:24px;background:#ffdce9}
+h1{font-size:34px;color:#e879a3;margin:0}
+main{max-width:650px;margin:20px auto;padding:12px}
+.card{background:white;border-radius:22px;padding:18px;margin-bottom:15px;box-shadow:0 4px 15px #e9bfd055}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bar{height:10px;background:#f5e5eb;border-radius:20px;overflow:hidden;margin-top:5px}
+.fill{height:100%;background:#f18ab1;transition:.3s}
+.cat{background:linear-gradient(#ffe9f1,#fff4dc);text-align:center;padding:28px;border-radius:20px}
+.catface{font-size:110px;cursor:pointer;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(-7px)}}
+button{border:0;border-radius:13px;padding:12px;background:#ffe2ed;color:#9a5273;font-weight:bold;cursor:pointer}
+button:hover{background:#ffc9df}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.actions button{font-size:13px}
+.collection{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.pet{border:1px solid #f4dce7;border-radius:14px;padding:10px;text-align:center}
+.pet .emoji{font-size:37px}
+.pet button{width:100%;margin-top:7px}
+small{color:#ad8b9e}
+</style>
+</head>
+<body>
+<header>
+<div>🌸 WELCOME TO 🌸</div>
+<h1>🐾 MEOW MEOW</h1>
+<div>อาณาจักรเจ้าก้อนขน</div>
+</header>
+<main>
+<div class="card stats">
+<div>🪙 เหรียญ <b id="coins">100</b></div>
+<div>⭐ เลเวล <b id="level">1</b></div>
+<div>🐈 แมวที่มี <b id="count">1</b></div>
+<div>✨ EXP <b id="xp">0</b>/100</div>
+</div>
+<div class="card cat">
+<div id="mood">🥰 มีความสุข</div>
+<div class="catface" id="face">🐈</div>
+<h2 id="name">ส้มจี๊ด</h2>
+<div id="speech">เหมียววว~ รักทาสนะ 💗</div>
+</div>
+<div class="card">
+<h3>💕 ความต้องการของน้อง</h3>
+<div class="stats">
+<div>🍗 ความอิ่ม <b id="hn">80</b>%
+<div class="bar"><div class="fill" id="hb" style="width:80%"></div></div></div>
+<div>💖 ความสุข <b id="sn">80</b>%
+<div class="bar"><div class="fill" id="sb" style="width:80%"></div></div></div>
+<div>⚡ พลังงาน <b id="en">80</b>%
+<div class="bar"><div class="fill" id="eb" style="width:80%"></div></div></div>
+<div>🫧 ความสะอาด <b id="cn">80</b>%
+<div class="bar"><div class="fill" id="cb" style="width:80%"></div></div></div>
+</div>
+</div>
+<div class="card">
+<h3>🎀 ดูแลเจ้าก้อนขน</h3>
+<div class="actions">
+<button onclick="act('feed')">🍗<br>อาหาร</button>
+<button onclick="act('play')">🧶<br>เล่น</button>
+<button onclick="act('bath')">🛁<br>อาบน้ำ</button>
+<button onclick="act('sleep')">💤<br>นอน</button>
+</div>
+<p id="notice" style="text-align:center">ดูแลน้องให้ดีนะ 💗</p>
+</div>
+<div class="card">
+<h3>🐈 คอลเลกชันแมว</h3>
+<div class="collection" id="collection"></div>
+</div>
+<div class="card">
+<h3>🏡 บ้านของเรา</h3>
+<p>ตกแต่งบ้านให้เจ้าก้อนขนกัน!</p>
+<button onclick="decorate()">🌷 ซื้อของตกแต่ง 50 เหรียญ</button>
+<p id="home">🏠 บ้านแสนอบอุ่น</p>
+</div>
+</main>
+<script>
+const breeds=[
+['ส้มจี๊ด','🐈','แมวส้ม',0],
+['มิลค์กี้','🐱','เปอร์เซีย',150],
+['โมจิ','😺','สก็อตติชโฟลด์',250],
+['ปุยฝ้าย','🐈‍⬛','แร็กดอลล์',400],
+['โกโก้','🐆','เบงกอล',600],
+['ไข่มุก','🐈','แมวขาว',800],
+['พุดดิ้ง','😽','สามสี',1000],
+['ลูน่า','🐈‍⬛','แมวดำ',1500]
+];
+let data;
+try{data=JSON.parse(localStorage.getItem('meowSave'))}catch(e){}
+if(!data||!Array.isArray(data.owned))data={coins:100,xp:0,level:1,owned:[0],active:0,h:80,s:80,e:80,c:80};
+let d=data;
+function save(){localStorage.setItem('meowSave',JSON.stringify(d))}
+function say(t){document.getElementById('speech').textContent=t;document.getElementById('notice').textContent=t}
+function bar(id,n,v){document.getElementById(id+'n').textContent=Math.round(v);document.getElementById(id+'b').style.width=v+'%'}
+function render(){
+let c=breeds[d.active];
+coins.textContent=d.coins;level.textContent=d.level;count.textContent=d.owned.length;xp.textContent=d.xp;
+face.textContent=c[1];name.textContent=c[0];
+bar('h',d.h);bar('s',d.s);bar('e',d.e);bar('c',d.c);
+mood.textContent=d.s>=70?'🥰 มีความสุข':d.s>=35?'😺 สบาย ๆ':'🥺 อยากให้ดูแล';
+collection.innerHTML=breeds.map((b,i)=>{
+let has=d.owned.includes(i);
+return `<div class="pet"><div class="emoji">${has?b[1]:'❔'}</div><b>${has?b[0]:'แมวปริศนา'}</b><br><small>${has?b[2]:'???'}</small><button onclick="choose(${i})">${has?(d.active===i?'กำลังเลี้ยง':'เลือกเลี้ยง'):'🪙 '+b[3]}</button></div>`;
+}).join('');
+save();
+}
+function earn(n){d.coins+=n;d.xp+=20;if(d.xp>=100){d.xp-=100;d.level++;d.coins+=50;say('🎉 เลเวลอัป! ได้โบนัส 50 เหรียญ!')}}
+function act(type){
+if(type==='feed'){if(d.h>=100)return say('อิ่มแล้วน้า 💗');d.h=Math.min(100,d.h+25);d.s=Math.min(100,d.s+8);say('🍗 ง่ำ ๆ อร่อยมาก!')}
+if(type==='play'){if(d.e<15)return say('น้องเหนื่อยแล้ว พาไปนอนก่อนนะ');d.s=Math.min(100,d.s+24);d.e-=15;d.h=Math.max(0,d.h-7);say('🧶 สนุกที่สุดเลย!')}
+if(type==='bath'){d.c=Math.min(100,d.c+35);d.s=Math.min(100,d.s+7);say('🛁 หอมฟุ้งเลย!')}
+if(type==='sleep'){d.e=Math.min(100,d.e+35);d.s=Math.min(100,d.s+8);say('💤 ฝันดีนะทาส')}
+earn(8);render();
+}
+function choose(i){
+if(d.owned.includes(i)){d.active=i;say('💗 '+breeds[i][0]+' ดีใจมาก!')}
+else if(d.coins>=breeds[i][3]){d.coins-=breeds[i][3];d.owned.push(i);d.active=i;say('🎉 ยินดีด้วย! รับสมาชิกใหม่แล้ว!')}
+else return say('🪙 เหรียญยังไม่พอ!');
+render();
+}
+function decorate(){if(d.coins<50)return say('เหรียญไม่พอน้า!');d.coins-=50;home.textContent+=' 🌷';say('🏡 บ้านสวยขึ้นแล้ว!');render()}
+setInterval(()=>{d.h=Math.max(0,d.h-1);d.e=Math.max(0,d.e-0.5);d.c=Math.max(0,d.c-0.4);if(d.h<30||d.c<25)d.s=Math.max(0,d.s-1);render()},12000);
+render();
+</script>
+</body>
+</html>
