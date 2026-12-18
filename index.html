@@ -1,2 +1,375 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5e8d3">
+<title>MEOW MEOW — My Cozy Life</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Itim&family=Kanit:wght@300;400;500;600;700&display=swap');
+:root{--bg:#f6eddf;--paper:#fffaf1;--cream:#f9e9d1;--tan:#e8cfad;--brown:#876044;--deep:#62452f;--pink:#e8a8a5;--green:#9eb58a;--blue:#9fc5d5;--shadow:0 8px 24px #72533718}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--deep);font-family:Kanit,sans-serif}button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cf9678;outline-offset:2px}
+header{background:#f0ddc1;border-bottom:3px solid #dfc5a1;padding:12px 16px}.head{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.logo{font:36px Itim;color:var(--brown)}.logo small{display:block;font:14px Kanit;color:#98795c}.stats{display:flex;gap:7px;flex-wrap:wrap}.pill{background:#fff9ee;border:1px solid #dfc5a1;border-radius:13px;padding:6px 11px;text-align:center;font-size:12px}.pill b{display:block;font-size:17px}
+main{max-width:1120px;margin:16px auto;padding:0 12px 35px}.hero{position:relative;overflow:hidden;min-height:330px;border:3px solid #dfc5a1;border-radius:23px;background:linear-gradient(#a8d2e6 0 58%,#b8d19a 58% 100%);box-shadow:var(--shadow);padding:18px}.hero:before{content:"☁️　　　　☁️　　　　　　　　　☁️";position:absolute;top:22px;left:8%;font-size:25px;opacity:.85;white-space:pre}.hero:after{content:"🌸　🌿　🌼　🌷　🌿　🌸　🌼　🌷　🌿　🌸";position:absolute;bottom:5px;left:0;width:100%;font-size:25px;letter-spacing:8px;white-space:nowrap;opacity:.85}.hero{background:radial-gradient(ellipse at 80% 17%,#fff9d9 0 5%,transparent 5.5%),linear-gradient(180deg,#9ccce1 0%,#c5e0e8 48%,#b8c99b 49%,#91ad78 100%)}.hero:before{content:'☁️　　　☁️　　　　　　　　　☁️';font-size:28px;letter-spacing:12px;filter:drop-shadow(0 3px 2px #fff8)}.hero:after{content:'🌸　🌿　🌼　🌷　🌿　🌸　🌼　🌷　🌿　🌸';text-shadow:0 2px 4px #ffffff88}.hero-title{position:relative;z-index:1;display:inline-block;background:#fff8e9dd;border:1px solid #d5b58c;border-radius:13px;padding:7px 13px;font:22px Itim}.scene-cat{position:relative;z-index:1;text-align:center;margin:20px auto 0;font-size:105px;filter:drop-shadow(0 7px 3px #51432c25);animation:bob 3s ease-in-out infinite}.scene-cat span{display:block;font:25px Itim;color:#674a34}.speech{position:relative;z-index:1;text-align:center;margin:4px auto;background:#fffaf0dd;border-radius:16px;padding:7px 12px;max-width:330px;font-size:14px}@keyframes bob{50%{transform:translateY(-7px)}}
+.panel{background:var(--paper);border:1.5px solid #e4cfb1;border-radius:19px;padding:15px;margin-top:13px;box-shadow:var(--shadow)}h2,h3{margin:0 0 10px;color:#805a3c}h2{font-size:20px}h3{font-size:17px}.muted{font-size:13px;color:#9b8064}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tabs{display:flex;gap:7px;overflow:auto;padding:13px 0 2px}.tab{white-space:nowrap;border:1.5px solid #dfc5a4;background:#fff8eb;border-radius:13px;padding:9px 13px}.tab.active{background:#896748;color:white}.view{display:none}.view.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}.item{background:#fff8ed;border:1px solid #ead8bd;border-radius:15px;padding:12px;text-align:center}.emoji{font-size:39px}.item b{display:block}.item small{display:block;color:#98785a;font-size:12px;min-height:19px}.btn{border:0;background:#987451;color:#fffaf1;border-radius:11px;padding:8px 12px;margin-top:8px}.btn.alt{background:#f1dfc6;color:#76553b;border:1px solid #dfc5a4}.btn:disabled{opacity:.45;cursor:not-allowed}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field label{display:block;font-size:13px;margin-bottom:4px}.field input,.field select{width:100%;border:1.5px solid #ddc5a6;border-radius:11px;background:#fffdf8;padding:10px;color:var(--deep)}.choice{border:2px solid #e4cfb1;border-radius:15px;padding:10px;background:#fff8ed;text-align:center}.choice.selected{border-color:#a47b55;background:#f8e8d2;box-shadow:inset 0 0 0 1px #a47b55}.choice .emoji{font-size:43px}.choice b{display:block}.choice small{font-size:12px;color:#96785d}
+.progress{height:10px;border-radius:20px;background:#eee2d1;overflow:hidden}.progress i{display:block;height:100%;background:#a5bd91;border-radius:20px}.jobbox{background:#f9efdf;border-radius:15px;padding:13px}.jobemoji{font-size:42px}.notice{min-height:22px;text-align:center;color:#956f4e;margin:10px 0 0}.locked{opacity:.65}.tag{display:inline-block;background:#efe0c9;border-radius:9px;padding:3px 8px;font-size:11px;margin:2px}.partner-card{background:#fff7eb;border:1px solid #ead6b8;border-radius:15px;padding:12px;text-align:center}.partner-card .emoji{font-size:42px}.partner-card.selected{border:2px solid #a47b55;background:#f8e9d6}.outfit{border:1px solid #e8d6bd;border-radius:14px;padding:12px;text-align:center;background:#fff8ed}
+.chat-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px}.chat-roster{display:grid;gap:7px;align-content:start}.chat-person{display:flex;align-items:center;gap:9px;text-align:left;background:#fff8ed;border:1px solid #e6d2b5;border-radius:13px;padding:9px}.chat-person.active{border:2px solid #a47b55;background:#f7e7d2}.chat-person:nth-child(4n+1) .avatar{--hair:#657c9f}.chat-person:nth-child(4n+2) .avatar{--hair:#78604e}.chat-person:nth-child(4n+3) .avatar{--hair:#263b45}.chat-person:nth-child(4n) .avatar{--hair:#bd806d}.chat-person .avatar{font-size:0;display:block;flex:0 0 48px;width:48px;height:58px;border-radius:15px 15px 12px 12px;position:relative;overflow:hidden;background:var(--hair,#526078);box-shadow:inset 0 -12px 0 #00000012}.chat-person .avatar:before{content:'';position:absolute;width:29px;height:34px;left:9px;top:12px;border-radius:45% 45% 48% 48%;background:linear-gradient(90deg,#f5d7bd,#ffe6d0 55%,#e9c2a7);box-shadow:0 -10px 0 4px var(--hair,#526078),0 2px 0 1px #8d6752}.chat-person .avatar:after{content:'•  •';white-space:pre;letter-spacing:5px;font:12px Arial;position:absolute;left:14px;top:26px;color:#463b3b;text-shadow:0 7px 0 #c77d79}.chat-person small{display:block;color:#9b8064}.chat-window{border:1px solid #e6d2b5;border-radius:16px;background:#fffdf8;overflow:hidden;display:flex;flex-direction:column;min-height:430px}.chat-top{padding:14px 16px;background:#f1e2cc;border-bottom:1px solid #e3ceb0}.chat-top b{font-size:16px}.chat-top small{display:block;color:#8f7355}.chat-log{padding:16px;flex:1;overflow-y:auto;max-height:440px;display:flex;flex-direction:column;gap:9px}.bubble{max-width:85%;box-shadow:0 2px 7px #70553b10;padding:9px 12px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.bubble.them{align-self:flex-start;background:#f1e5d5;border-bottom-left-radius:4px}.bubble.me{align-self:flex-end;background:#dce9d4;border-bottom-right-radius:4px}.bubble small{display:block;font-size:10px;color:#967d63;margin-top:3px}.chat-compose{display:flex;gap:7px;padding:10px;border-top:1px solid #ead9c0;background:#fff9ef}.chat-compose input{min-width:0;flex:1;border:1px solid #ddc5a6;border-radius:11px;padding:10px;background:white}.chat-compose button{margin:0}.chat-hint{padding:7px 12px;font-size:11px;color:#987c5f;background:#fff8ec}.heart-meter{height:7px;background:#e9dfd1;border-radius:20px;overflow:hidden;margin-top:5px}.heart-meter i{display:block;height:100%;background:#d98d9a}.chat-suggestions{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 9px}.chat-suggestions button{font-size:11px;padding:5px 8px;margin:0}
+@media(max-width:700px){.chat-layout{grid-template-columns:1fr}.chat-roster{grid-template-columns:repeat(2,minmax(0,1fr))}.chat-window{min-height:390px}}
+.overlay{position:fixed;inset:0;background:#35271988;display:flex;align-items:center;justify-content:center;padding:15px;z-index:20}.modal{background:#fffaf1;border:3px solid #dfc5a1;border-radius:22px;padding:20px;max-width:680px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 20px 60px #30201055}.modal h1{font:34px Itim;text-align:center;color:#805a3c;margin:0 0 5px}.modal p{text-align:center;margin:5px 0 15px;color:#8c7155}.modal .grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.modal-actions{display:flex;justify-content:center;margin-top:15px}.hide{display:none!important}.tiny{font-size:11px;color:#9c8063}
+@media(max-width:600px){.formgrid{grid-template-columns:1fr}.logo{font-size:29px}.hero{min-height:300px}.scene-cat{font-size:88px}.pill{padding:5px 8px}.pill b{font-size:15px}}
 
-
+#familyActions{background:#f8efdf;border:1px solid #e7d3b4;border-radius:14px;padding:12px}#familyActions .btn{margin-right:6px;margin-top:7px}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="logo">🐾 MEOW MEOW <small>My Cozy Life · ชีวิตใหม่ในสวนญี่ปุ่น</small></div>
+<div class="stats"><div class="pill">🪙 เงิน<b id="money">100</b></div><div class="pill">⭐ เลเวล<b id="level">1</b></div><div class="pill">✨ EXP<b id="exp">0/100</b></div><div class="pill">🐈 เพื่อนแมว<b id="catLabel">ยังไม่เลือก</b></div></div></div></header>
+<main>
+<section class="hero"><div class="hero-title">🌸 สวนญี่ปุ่น · บ้านแสนอบอุ่น</div><div class="scene-cat" id="catStage">🐱<span id="stageName">รอเริ่มการผจญภัย</span></div><div class="speech" id="speech">เลือกแมว ตั้งชื่อตัวเอง แล้วเริ่มต้นชีวิตใหม่กัน!</div></section>
+<section class="panel"><div class="row"><h2>📖 ชีวิตของเรา</h2><span class="tag" id="genderTag">ยังไม่ตั้งค่าโปรไฟล์</span></div><div class="row"><div><b id="playerName">ผู้เล่นใหม่</b><div class="muted" id="careerName">พนักงานร้านสะดวกซื้อฝึกหัด</div></div><div style="min-width:150px;flex:1"><div class="row muted"><span>ความก้าวหน้าเลเวล</span><b id="expLabel">0/100 EXP</b></div><div class="progress"><i id="expBar" style="width:0%"></i></div></div></div><p class="notice" id="notice">ทำงานเพื่อรับเงินและ EXP แล้วเลื่อนขั้นไปสู่ชีวิตเศรษฐี!</p></section>
+<nav class="tabs"><button class="tab active" data-tab="career">💼 ทำงาน</button><button class="tab" data-tab="style">👗 แต่งตัว</button><button class="tab" data-tab="date">🌷 ออกไปเที่ยว</button><button class="tab" data-tab="relationship">💌 ความรัก</button><button class="tab" data-tab="chat">💬 แชทอนิเมะ</button><button class="tab" data-tab="home">🏡 บ้าน</button></nav>
+<section class="view active panel" id="career"><h2>💼 งานพาร์ตไทม์และเส้นทางอาชีพ</h2><p class="muted">ทำงานเพื่อเก็บเงินและ EXP ทุกเลเวลจะปลดล็อกงานใหม่ ตั้งแต่พนักงานร้านสะดวกซื้อจนเป็นเจ้าของอาณาจักรธุรกิจ</p><div class="jobbox"><div class="row"><div><div class="jobemoji" id="jobEmoji">🏪</div><b id="jobTitle">พนักงานร้านสะดวกซื้อ</b><div class="muted" id="jobDesc">เริ่มต้นหาเงินจากงานแรก!</div></div><div style="text-align:right"><span class="tag" id="jobLevel">เลเวล 1</span><b style="display:block">🪙 <span id="jobPay">35</span> / งาน</b><span class="tiny">+25 EXP</span></div></div><button class="btn" style="width:100%" onclick="work()">เข้างานเลย! 🧾</button></div><h3 style="margin-top:15px">🪜 เส้นทางอาชีพ</h3><div class="grid" id="careerRoad"></div></section>
+<section class="view panel" id="style"><h2>👗 ตู้เสื้อผ้าของเรา</h2><p class="muted">ซื้อชุดใหม่แล้วแต่งตัวไปเที่ยวกับเจ้าเหมียวได้เลย</p><div class="grid" id="outfitGrid"></div></section>
+<section class="view panel" id="date"><h2>🌷 ออกไปเที่ยวด้วยกัน</h2><p class="muted">เลือกสถานที่ พาแมวไปเดินเล่น และถ่ายรูปเก็บความทรงจำ</p><div class="grid" id="tripGrid"></div><p class="notice" id="tripNotice">วันว่าง ๆ ไปเที่ยวกันนะ ♡</p></section>
+<section class="view panel" id="relationship"><h2>💌 คนพิเศษของเรา</h2><div id="relationshipLock" class="jobbox">🔒 ระบบความรักจะปลดล็อกเมื่อถึงเลเวล 10 นะ ตั้งใจทำงานล่ะ!</div><div id="partnerArea" class="hide"><p class="muted">เมื่อถึงเลเวล 10 คุณจะได้เลือกคนพิเศษจากตัวละครผู้ใหญ่ในอนิเมะที่ชอบ ความสัมพันธ์เป็นแนวโรแมนติกใส ๆ</p><div class="grid" id="partnerGrid"></div><div class="jobbox" style="margin-top:12px"><b id="partnerStatus">ยังไม่มีคนพิเศษ</b><p class="muted" id="partnerText">เลือกคนที่อยากทำความรู้จักได้เลย</p><button class="btn" id="moveInBtn" onclick="moveIn()" disabled>🏡 ชวนมาอยู่ด้วยกัน</button><div id="familyActions" class="hide" style="margin-top:12px"><div class="row"><b id="familyStage">💞 ชีวิตคู่</b><span class="tag" id="familyAffinity">ความสนิท 0</span></div><p class="muted" id="familyStory">สร้างความทรงจำดี ๆ ด้วยกัน</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(125px,1fr));margin:10px 0"><button class="btn alt" onclick="coupleActivity(0)">🍳 ทำอาหารด้วยกัน</button><button class="btn alt" onclick="coupleActivity(1)">🎬 ดูอนิเมะด้วยกัน</button><button class="btn alt" onclick="coupleActivity(2)">🌸 เดตสวนดอกไม้</button><button class="btn alt" onclick="coupleActivity(3)">🐈 ดูแลแมวด้วยกัน</button></div><button class="btn" id="marryBtn" onclick="marryPartner()">💍 จัดงานแต่งงาน</button><button class="btn alt" id="childBtn" onclick="welcomeChild()">🍼 ต้อนรับสมาชิกตัวน้อย</button><div id="childrenList" class="grid" style="margin-top:10px"></div><p class="tiny">ระบบครอบครัวเป็นเนื้อเรื่องจำลองแบบอบอุ่น ไม่แสดงเนื้อหาทางเพศ</p></div></div></div></section>
+<section class="view panel" id="chat"><div class="row"><div><h2>💬 ห้องแชทตัวละครอนิเมะ</h2><p class="muted">เลือกตัวละครแล้วพิมพ์คุยได้เลย แต่ละคนมีบุคลิกและคำตอบไม่เหมือนกัน</p></div><span class="tag">♡ ความสนิทเพิ่มได้</span></div>
+<div class="chat-layout"><div><h3>เลือกคนที่อยากคุยด้วย</h3><div class="chat-roster" id="chatRoster"></div></div><div class="chat-window"><div class="chat-top"><b id="chatCharacterName">Satoru Gojo</b><small id="chatCharacterMood">Jujutsu Kaisen · ขี้เล่น มั่นใจ และชอบของหวาน</small><div class="row" style="margin-top:7px"><small>ความสนิท</small><b id="affinityLabel">♡ 0 / 100</b></div><div class="heart-meter"><i id="affinityBar" style="width:0%"></i></div></div><div class="chat-log" id="chatLog" aria-live="polite"></div><div class="chat-suggestions"><button class="btn alt" onclick="quickChat('วันนี้เป็นยังไงบ้าง?')">วันนี้เป็นไงบ้าง?</button><button class="btn alt" onclick="quickChat('คิดถึงนะ')">คิดถึงนะ</button><button class="btn alt" onclick="quickChat('ไปเที่ยวด้วยกันไหม?')">ไปเที่ยวกันไหม?</button></div><form class="chat-compose" id="chatForm" onsubmit="return submitChatMessage(event)"><input id="chatInput" maxlength="500" autocomplete="off" placeholder="พิมพ์ข้อความถึงตัวละคร..." aria-label="ข้อความแชท"><button class="btn" id="chatSendButton" type="submit">ส่ง ➤</button></form><div class="chat-hint">ระบบตัวอย่างในไฟล์ HTML นี้ตอบกลับด้วยบทสนทนาตามบริบท หากต้องการ AI ที่คิดคำตอบได้อิสระ ให้เชื่อม Backend ในภายหลัง</div></div></div></section>
+<section class="view panel" id="home"><h2>🏡 บ้านของเรา</h2><div class="jobbox" style="text-align:center"><div style="font-size:55px">🏡 🌸 🪴</div><b id="homeTitle">บ้านหลังเล็กแสนอบอุ่น</b><p class="muted" id="homeText">บ้านหลังแรกของคุณกับเจ้าเหมียว</p><div id="homeFamily" style="font-size:30px">🐱</div></div><div class="grid" id="homeUpgrades"></div></section>
+<section class="panel"><div class="row"><b>💾 เซฟเกม</b><button class="btn alt" onclick="save(true)">บันทึกตอนนี้</button></div><p class="tiny">เกมบันทึกข้อมูลอัตโนมัติในเบราว์เซอร์เครื่องนี้ หากเปลี่ยนอุปกรณ์หรือเบราว์เซอร์ ข้อมูลอาจไม่ตามไปด้วย</p><button class="btn alt" onclick="resetGame()">เริ่มเกมใหม่</button></section>
+<div class="tiny" style="text-align:center;padding:18px">MEOW MEOW is a fan-made personal game concept. Anime character names are used for a non-commercial fan experience; no official artwork is included.</div>
+</main>
+<div class="overlay" id="setup">
+<div class="modal">
+<h1>🐾 ยินดีต้อนรับสู่ MEOW MEOW!</h1><p>เริ่มต้นชีวิตใหม่ในเมืองเล็ก ๆ สไตล์ญี่ปุ่น เลือกเพื่อนแมวและสร้างตัวตนของคุณเอง</p>
+<div id="stepOne"><h3>1. เลือกแมวคู่ใจ</h3><div class="grid" id="starterCats">
+<button class="choice selected" data-cat="0"><div class="emoji">🐱</div><b>โมจิ</b><small>แมวลายเทาขาว ตากลมโต</small></button>
+<button class="choice" data-cat="1"><div class="emoji">🐈‍⬛</div><b>คุโระ</b><small>แมวดำขี้อ้อน</small></button>
+<button class="choice" data-cat="2"><div class="emoji">🐈</div><b>มิลค์</b><small>แมวสีครีมแสนละมุน</small></button>
+<button class="choice" data-cat="3"><div class="emoji">😺</div><b>พุดดิ้ง</b><small>แมวสามสีจอมซน</small></button>
+</div><div class="modal-actions"><button class="btn" onclick="goStep(2)">ถัดไป →</button></div></div>
+<div id="stepTwo" class="hide"><h3>2. สร้างโปรไฟล์ของคุณ</h3><div class="formgrid"><div class="field"><label for="playerInput">ชื่อของคุณ</label><input id="playerInput" maxlength="18" placeholder="พิมพ์ชื่อที่อยากให้เรียก"></div><div class="field"><label for="genderInput">เพศ</label><select id="genderInput"><option value="">เลือกเพศ</option><option value="หญิง">หญิง</option><option value="ชาย">ชาย</option><option value="ไม่ระบุ">ไม่ระบุ / อื่น ๆ</option></select></div></div><p class="tiny">ข้อมูลนี้ใช้แสดงในเกมเท่านั้น ไม่ได้ส่งไปที่ไหน</p><div class="modal-actions"><button class="btn alt" onclick="goStep(1)">ย้อนกลับ</button><button class="btn" onclick="startGame()">เริ่มชีวิตใหม่ ✨</button></div></div>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const starter=[{name:'โมจิ',emoji:'🐱',type:'ลายเทาขาว ตากลมโต'},{name:'คุโระ',emoji:'🐈‍⬛',type:'แมวดำขี้อ้อน'},{name:'มิลค์',emoji:'🐈',type:'แมวสีครีม'},{name:'พุดดิ้ง',emoji:'😺',type:'แมวสามสี'}];
+const jobs=[
+['🏪','พนักงานร้านสะดวกซื้อ','ทำงานในสายอาชีพ: พนักงานร้านสะดวกซื้อ',35],
+['📚','ครูสอนพิเศษ','ทำงานในสายอาชีพ: ครูสอนพิเศษ',53],
+['☕','บาริสต้าคาเฟ่','ทำงานในสายอาชีพ: บาริสต้าคาเฟ่',71],
+['🍰','พนักงานร้านขนม','ทำงานในสายอาชีพ: พนักงานร้านขนม',89],
+['🎨','นักวาดภาพประกอบ','ทำงานในสายอาชีพ: นักวาดภาพประกอบ',107],
+['🐾','ผู้ช่วยคาเฟ่แมว','ทำงานในสายอาชีพ: ผู้ช่วยคาเฟ่แมว',125],
+['🌸','นักจัดดอกไม้','ทำงานในสายอาชีพ: นักจัดดอกไม้',143],
+['📷','ช่างภาพ','ทำงานในสายอาชีพ: ช่างภาพ',161],
+['🧵','ดีไซเนอร์เสื้อผ้า','ทำงานในสายอาชีพ: ดีไซเนอร์เสื้อผ้า',179],
+['🍜','พ่อครัวร้านอาหาร','ทำงานในสายอาชีพ: พ่อครัวร้านอาหาร',197],
+['🏨','พนักงานต้อนรับโรงแรม','ทำงานในสายอาชีพ: พนักงานต้อนรับโรงแรม',215],
+['🛎️','หัวหน้าพนักงานโรงแรม','ทำงานในสายอาชีพ: หัวหน้าพนักงานโรงแรม',233],
+['📰','นักเขียนคอลัมน์','ทำงานในสายอาชีพ: นักเขียนคอลัมน์',251],
+['🎬','ผู้ช่วยผู้กำกับ','ทำงานในสายอาชีพ: ผู้ช่วยผู้กำกับ',269],
+['🎭','นักแสดงละครเวที','ทำงานในสายอาชีพ: นักแสดงละครเวที',287],
+['🎤','นักร้องคาเฟ่','ทำงานในสายอาชีพ: นักร้องคาเฟ่',305],
+['🎹','นักดนตรี','ทำงานในสายอาชีพ: นักดนตรี',323],
+['🧁','เจ้าของร้านเบเกอรี่','ทำงานในสายอาชีพ: เจ้าของร้านเบเกอรี่',341],
+['🛍️','ผู้จัดการร้านแฟชั่น','ทำงานในสายอาชีพ: ผู้จัดการร้านแฟชั่น',359],
+['💐','เจ้าของร้านดอกไม้','ทำงานในสายอาชีพ: เจ้าของร้านดอกไม้',377],
+['🧑‍💻','โปรแกรมเมอร์ฝึกหัด','ทำงานในสายอาชีพ: โปรแกรมเมอร์ฝึกหัด',395],
+['💻','นักพัฒนาซอฟต์แวร์','ทำงานในสายอาชีพ: นักพัฒนาซอฟต์แวร์',413],
+['📱','นักออกแบบแอป','ทำงานในสายอาชีพ: นักออกแบบแอป',431],
+['🖥️','ผู้จัดการโปรเจกต์ไอที','ทำงานในสายอาชีพ: ผู้จัดการโปรเจกต์ไอที',449],
+['🧪','นักวิจัย','ทำงานในสายอาชีพ: นักวิจัย',467],
+['🔬','หัวหน้าทีมนักวิจัย','ทำงานในสายอาชีพ: หัวหน้าทีมนักวิจัย',485],
+['🩺','ผู้ช่วยคลินิก','ทำงานในสายอาชีพ: ผู้ช่วยคลินิก',503],
+['🏥','ผู้จัดการคลินิก','ทำงานในสายอาชีพ: ผู้จัดการคลินิก',521],
+['✈️','พนักงานสายการบิน','ทำงานในสายอาชีพ: พนักงานสายการบิน',539],
+['🧳','ผู้จัดการท่องเที่ยว','ทำงานในสายอาชีพ: ผู้จัดการท่องเที่ยว',557],
+['🗺️','ไกด์นำเที่ยว','ทำงานในสายอาชีพ: ไกด์นำเที่ยว',575],
+['🚄','ผู้ประสานงานรถไฟ','ทำงานในสายอาชีพ: ผู้ประสานงานรถไฟ',593],
+['🏫','ครูประจำโรงเรียน','ทำงานในสายอาชีพ: ครูประจำโรงเรียน',611],
+['🎓','อาจารย์มหาวิทยาลัย','ทำงานในสายอาชีพ: อาจารย์มหาวิทยาลัย',629],
+['📖','บรรณาธิการ','ทำงานในสายอาชีพ: บรรณาธิการ',647],
+['🖋️','นักเขียนนิยาย','ทำงานในสายอาชีพ: นักเขียนนิยาย',665],
+['🎨','อาร์ตไดเรกเตอร์','ทำงานในสายอาชีพ: อาร์ตไดเรกเตอร์',683],
+['📺','โปรดิวเซอร์รายการ','ทำงานในสายอาชีพ: โปรดิวเซอร์รายการ',701],
+['🎞️','ผู้กำกับภาพยนตร์','ทำงานในสายอาชีพ: ผู้กำกับภาพยนตร์',719],
+['🎮','นักออกแบบเกม','ทำงานในสายอาชีพ: นักออกแบบเกม',737],
+['🕹️','ผู้พัฒนาเกม','ทำงานในสายอาชีพ: ผู้พัฒนาเกม',755],
+['🧸','นักออกแบบของเล่น','ทำงานในสายอาชีพ: นักออกแบบของเล่น',773],
+['👗','หัวหน้าดีไซเนอร์','ทำงานในสายอาชีพ: หัวหน้าดีไซเนอร์',791],
+['💄','ช่างแต่งหน้า','ทำงานในสายอาชีพ: ช่างแต่งหน้า',809],
+['💍','นักออกแบบเครื่องประดับ','ทำงานในสายอาชีพ: นักออกแบบเครื่องประดับ',827],
+['🏠','นายหน้าอสังหาริมทรัพย์','ทำงานในสายอาชีพ: นายหน้าอสังหาริมทรัพย์',845],
+['🏘️','ผู้จัดการโครงการบ้าน','ทำงานในสายอาชีพ: ผู้จัดการโครงการบ้าน',863],
+['🏗️','ผู้พัฒนาอสังหาริมทรัพย์','ทำงานในสายอาชีพ: ผู้พัฒนาอสังหาริมทรัพย์',881],
+['🌿','นักธุรกิจเกษตรอินทรีย์','ทำงานในสายอาชีพ: นักธุรกิจเกษตรอินทรีย์',899],
+['🍵','เจ้าของแบรนด์ชา','ทำงานในสายอาชีพ: เจ้าของแบรนด์ชา',917],
+['🍱','เจ้าของร้านอาหารญี่ปุ่น','ทำงานในสายอาชีพ: เจ้าของร้านอาหารญี่ปุ่น',935],
+['🏪','เจ้าของร้านสะดวกซื้อ','ทำงานในสายอาชีพ: เจ้าของร้านสะดวกซื้อ',953],
+['☕','เจ้าของคาเฟ่ชื่อดัง','ทำงานในสายอาชีพ: เจ้าของคาเฟ่ชื่อดัง',971],
+['🏨','เจ้าของโรงแรมบูทีค','ทำงานในสายอาชีพ: เจ้าของโรงแรมบูทีค',989],
+['🛳️','ผู้จัดการรีสอร์ต','ทำงานในสายอาชีพ: ผู้จัดการรีสอร์ต',1007],
+['📦','ผู้จัดการโลจิสติกส์','ทำงานในสายอาชีพ: ผู้จัดการโลจิสติกส์',1025],
+['🚚','เจ้าของบริษัทขนส่ง','ทำงานในสายอาชีพ: เจ้าของบริษัทขนส่ง',1043],
+['🛒','ผู้บริหารธุรกิจค้าปลีก','ทำงานในสายอาชีพ: ผู้บริหารธุรกิจค้าปลีก',1061],
+['📈','นักวิเคราะห์การลงทุน','ทำงานในสายอาชีพ: นักวิเคราะห์การลงทุน',1079],
+['💹','ผู้จัดการกองทุน','ทำงานในสายอาชีพ: ผู้จัดการกองทุน',1097],
+['🏦','ผู้บริหารธนาคาร','ทำงานในสายอาชีพ: ผู้บริหารธนาคาร',1115],
+['💳','ผู้ก่อตั้งฟินเทค','ทำงานในสายอาชีพ: ผู้ก่อตั้งฟินเทค',1133],
+['📊','ที่ปรึกษาธุรกิจ','ทำงานในสายอาชีพ: ที่ปรึกษาธุรกิจ',1151],
+['🤝','หุ้นส่วนบริษัท','ทำงานในสายอาชีพ: หุ้นส่วนบริษัท',1169],
+['🏢','ผู้อำนวยการบริษัท','ทำงานในสายอาชีพ: ผู้อำนวยการบริษัท',1187],
+['🌏','ผู้บริหารระดับภูมิภาค','ทำงานในสายอาชีพ: ผู้บริหารระดับภูมิภาค',1205],
+['🏙️','ผู้บริหารสำนักงานใหญ่','ทำงานในสายอาชีพ: ผู้บริหารสำนักงานใหญ่',1223],
+['💡','ผู้ก่อตั้งสตาร์ตอัป','ทำงานในสายอาชีพ: ผู้ก่อตั้งสตาร์ตอัป',1241],
+['🚀','ซีอีโอสตาร์ตอัป','ทำงานในสายอาชีพ: ซีอีโอสตาร์ตอัป',1259],
+['🧠','นักกลยุทธ์ธุรกิจ','ทำงานในสายอาชีพ: นักกลยุทธ์ธุรกิจ',1277],
+['🌐','ผู้บริหารธุรกิจระดับประเทศ','ทำงานในสายอาชีพ: ผู้บริหารธุรกิจระดับประเทศ',1295],
+['💎','เจ้าของแบรนด์หรู','ทำงานในสายอาชีพ: เจ้าของแบรนด์หรู',1313],
+['🏬','เจ้าของห้างสรรพสินค้า','ทำงานในสายอาชีพ: เจ้าของห้างสรรพสินค้า',1331],
+['🎡','เจ้าของสวนสนุก','ทำงานในสายอาชีพ: เจ้าของสวนสนุก',1349],
+['🎥','เจ้าของสตูดิโอ','ทำงานในสายอาชีพ: เจ้าของสตูดิโอ',1367],
+['🎼','เจ้าของค่ายเพลง','ทำงานในสายอาชีพ: เจ้าของค่ายเพลง',1385],
+['📰','เจ้าของสำนักพิมพ์','ทำงานในสายอาชีพ: เจ้าของสำนักพิมพ์',1403],
+['🧬','ผู้ก่อตั้งบริษัทเทคโนโลยี','ทำงานในสายอาชีพ: ผู้ก่อตั้งบริษัทเทคโนโลยี',1421],
+['🤖','ผู้บริหารบริษัท AI','ทำงานในสายอาชีพ: ผู้บริหารบริษัท AI',1439],
+['⚡','เจ้าของบริษัทพลังงาน','ทำงานในสายอาชีพ: เจ้าของบริษัทพลังงาน',1457],
+['🌱','นักลงทุนธุรกิจสีเขียว','ทำงานในสายอาชีพ: นักลงทุนธุรกิจสีเขียว',1475],
+['🚢','เจ้าของธุรกิจเดินเรือ','ทำงานในสายอาชีพ: เจ้าของธุรกิจเดินเรือ',1493],
+['✈️','เจ้าของสายการบิน','ทำงานในสายอาชีพ: เจ้าของสายการบิน',1511],
+['🏰','เจ้าของเครือโรงแรม','ทำงานในสายอาชีพ: เจ้าของเครือโรงแรม',1529],
+['🌸','ผู้สร้างเมืองท่องเที่ยว','ทำงานในสายอาชีพ: ผู้สร้างเมืองท่องเที่ยว',1547],
+['🏆','นักธุรกิจยอดเยี่ยม','ทำงานในสายอาชีพ: นักธุรกิจยอดเยี่ยม',1565],
+['💰','นักลงทุนรายใหญ่','ทำงานในสายอาชีพ: นักลงทุนรายใหญ่',1583],
+['📈','ผู้ถือหุ้นรายสำคัญ','ทำงานในสายอาชีพ: ผู้ถือหุ้นรายสำคัญ',1601],
+['🏦','เจ้าของกลุ่มการเงิน','ทำงานในสายอาชีพ: เจ้าของกลุ่มการเงิน',1619],
+['🌍','มหาเศรษฐีระดับประเทศ','ทำงานในสายอาชีพ: มหาเศรษฐีระดับประเทศ',1637],
+['👑','เจ้าของอาณาจักรธุรกิจ','ทำงานในสายอาชีพ: เจ้าของอาณาจักรธุรกิจ',1655],
+['💠','นักลงทุนระดับโลก','ทำงานในสายอาชีพ: นักลงทุนระดับโลก',1673],
+['🏙️','เจ้าของอสังหาริมทรัพย์ระดับโลก','ทำงานในสายอาชีพ: เจ้าของอสังหาริมทรัพย์ระดับโลก',1691],
+['🚀','ผู้บุกเบิกธุรกิจอนาคต','ทำงานในสายอาชีพ: ผู้บุกเบิกธุรกิจอนาคต',1709],
+['🌐','ผู้ทรงอิทธิพลทางธุรกิจ','ทำงานในสายอาชีพ: ผู้ทรงอิทธิพลทางธุรกิจ',1727],
+['💎','มหาเศรษฐีพันล้าน','ทำงานในสายอาชีพ: มหาเศรษฐีพันล้าน',1745],
+['👑','มหาเศรษฐีผู้ใจบุญ','ทำงานในสายอาชีพ: มหาเศรษฐีผู้ใจบุญ',1763],
+['🏛️','เจ้าของเครือบริษัทนานาชาติ','ทำงานในสายอาชีพ: เจ้าของเครือบริษัทนานาชาติ',1781],
+['🌟','บุคคลผู้ทรงอิทธิพลระดับโลก','ทำงานในสายอาชีพ: บุคคลผู้ทรงอิทธิพลระดับโลก',1799],
+['👑','มหาเศรษฐีอันดับหนึ่ง','ทำงานในสายอาชีพ: มหาเศรษฐีอันดับหนึ่ง',1817]
+];
+const outfits=[['👕','ชุดอยู่บ้าน','ชุดนุ่มสบาย',0],['🎀','เดรสซากุระ','เดรสสีชมพูหวาน',80],['👘','ยูกาตะ','ชุดญี่ปุ่นลายดอกไม้',130],['🧥','เสื้อโค้ตครีม','ลุคเดินเล่นหน้าหนาว',180],['👗','ชุดเดต','ชุดพิเศษสำหรับวันสำคัญ',250],['👑','ชุดคุณหนู','ลุคสุดหรู',500]];
+const trips=[['🌸','สวนซากุระ','เดินชมดอกไม้',10],['🍡','ถนนร้านขนม','ชิมดังโงะด้วยกัน',15],['⛩️','ศาลเจ้าญี่ปุ่น','ขอพรให้โชคดี',20],['🏖️','ชายหาด','เดินเล่นริมทะเล',30],['🎡','สวนสนุก','เล่นเครื่องเล่นทั้งวัน',45],['🗼','เมืองใหญ่','ช้อปปิ้งและคาเฟ่',60]];
+// Adult characters only for optional, wholesome fictional romance routes.
+const partners=[
+['🕶️','Satoru Gojo','Jujutsu Kaisen','ขี้เล่น มั่นใจ และชอบของหวาน','ชาย'],
+['☕','Kento Nanami','Jujutsu Kaisen','สุขุม ใจดี และจริงจังกับงาน','ชาย'],
+['🌙','Suguru Geto','Jujutsu Kaisen','นิ่งลึกและชอบบทสนทนาดี ๆ','ชาย'],
+['⚔️','Giyu Tomioka','Demon Slayer','พูดน้อย อ่อนโยนในแบบของตัวเอง','ชาย'],
+['🔥','Kyojuro Rengoku','Demon Slayer','สดใส ให้กำลังใจเก่ง','ชาย'],
+['💗','Mitsuri Kanroji','Demon Slayer','ร่าเริง อบอุ่น และชอบขนม','หญิง'],
+['🎵','Tengen Uzui','Demon Slayer','มั่นใจ มีสีสัน และรักความสนุก','ชาย'],
+['⚽','Noel Noa','Blue Lock','นักฟุตบอลอาชีพที่มีวินัยสูง','ชาย'],
+['⚽','Chris Prince','Blue Lock','มั่นใจ รักสุขภาพ และใส่ใจภาพลักษณ์','ชาย'],
+['💤','Seishiro Nagi','Blue Lock · Adult AU','รักความสบาย ขี้อ้อนเงียบ ๆ และชอบเล่นเกม','ชาย'],
+['🌹','Michael Kaiser','Blue Lock · Adult AU','มั่นใจ มีเสน่ห์ ชอบความหรูหราและเอาใจคนรัก','ชาย'],
+['🐺','Megumi Fushiguro','Jujutsu Kaisen · Adult AU','สุขุม พูดน้อย รักสัตว์และใส่ใจคนใกล้ตัว','ชาย'],
+['👹','Ryomen Sukuna','Jujutsu Kaisen · Adult AU','เอาแต่ใจ ปากร้าย มีความมั่นใจสูง','ชาย'],
+['⚽','Rin Itoshi','Blue Lock · Adult AU','จริงจัง เย็นชา แต่ใส่ใจผ่านการกระทำ','ชาย'],
+['🐝','Meguru Bachira','Blue Lock · Adult AU','ร่าเริง ขี้เล่น และชอบชวนทำอะไรสนุก ๆ','ชาย'],
+['💚','Yuta Okkotsu','Jujutsu Kaisen · Adult AU','อ่อนโยน จริงใจ และปกป้องคนที่รัก','ชาย'],
+['🩺','Shoko Ieiri','Jujutsu Kaisen','สุขุม มีอารมณ์ขัน และพึ่งพาได้','หญิง'],
+['🌸','Nobara Kugisaki','Jujutsu Kaisen · Adult AU','มั่นใจ สดใส รักแฟชั่นและรักตัวเอง','หญิง'],
+['🦋','Shinobu Kocho','Demon Slayer','ฉลาด สุภาพ และมีไหวพริบ','หญิง']
+];
+const upgrades=[['🪴','สวนดอกไม้',100],['🛋️','โซฟานุ่ม',180],['🍵','มุมชงชา',250],['🏡','ต่อเติมบ้าน',500]];
+function fresh(){return {setup:false,player:'',gender:'',cat:0,money:100,level:1,exp:0,jobCount:0,outfit:0,ownedOutfits:[0],partner:null,movedIn:false,married:false,children:[],trips:0,upgrades:[],chatHistory:{},affinity:{},last:Date.now()}}
+let d;try{d=Object.assign(fresh(),JSON.parse(localStorage.getItem('meowLifeSave')||'{}'))}catch(e){d=fresh()}
+let chosenCat=0;
+let activeChat=0;
+// ถ้าภายหลังมี Backend AI ให้ใส่ URL ของ endpoint ที่ปลอดภัยตรงนี้ (ห้ามใส่ API key ในไฟล์นี้)
+const CHAT_API_ENDPOINT = '';
+if(!d.chatHistory)d.chatHistory={}; if(!d.affinity)d.affinity={}; if(!Array.isArray(d.children))d.children=[]; if(typeof d.married!=='boolean')d.married=false;
+function say(t){$('notice').textContent=t;$('speech').textContent=t}
+function save(show=false){try{localStorage.setItem('meowLifeSave',JSON.stringify(d));if(show)say('บันทึกเกมเรียบร้อยแล้ว 💾')}catch(e){say('บันทึกไม่สำเร็จ กรุณาตรวจสอบเบราว์เซอร์')}}
+function careerIndex(){return Math.min(jobs.length-1,d.level-1)}
+function currentJob(){return jobs[careerIndex()]}
+function expNeed(){return 100+Math.floor((d.level-1)/10)*20}
+function addExp(n){d.exp+=n;while(d.exp>=expNeed()&&d.level<100){d.exp-=expNeed();d.level++;d.money+=d.level>=100?1000:50;if(d.level===10)say('ปลดล็อกระบบความรักแล้ว! ไปเลือกคนพิเศษได้เลย 💌');else say('เลื่อนเป็นเลเวล '+d.level+' แล้ว! ได้โบนัส 50 เหรียญ ⭐')}if(d.level>=100){d.level=100;d.exp=0}}
+function render(){
+$('money').textContent=d.money.toLocaleString();$('level').textContent=d.level;$('exp').textContent=d.exp+'/'+expNeed();$('catLabel').textContent=starter[d.cat].name;
+$('stageName').textContent=starter[d.cat].name+' · '+d.player;$('catStage').childNodes[0].textContent=starter[d.cat].emoji;
+$('playerName').textContent=d.player||'ผู้เล่นใหม่';$('genderTag').textContent=d.gender?'เพศ: '+d.gender:'ยังไม่ตั้งค่าโปรไฟล์';
+$('careerName').textContent=currentJob()[1];$('expLabel').textContent=d.exp+'/'+expNeed()+' EXP';$('expBar').style.width=(d.exp/expNeed()*100)+'%';
+let j=currentJob();$('jobEmoji').textContent=j[0];$('jobTitle').textContent=j[1];$('jobDesc').textContent=j[2];$('jobPay').textContent=j[3];$('jobLevel').textContent='เลเวล '+d.level;
+$('careerRoad').innerHTML=jobs.map((x,i)=>{let min=i+1,unlocked=d.level>=min;return `<article class="item ${unlocked?'':'locked'}"><div class="emoji">${x[0]}</div><b>${x[1]}</b><small>ปลดล็อกเลเวล ${min}</small><small>${unlocked?'เปิดให้ทำงานแล้ว':'🔒 ยังไม่ปลดล็อก'}</small></article>`}).join('');
+$('outfitGrid').innerHTML=outfits.map((o,i)=>{let has=d.ownedOutfits.includes(i);return `<article class="outfit"><div class="emoji">${o[0]}</div><b>${o[1]}</b><small>${o[2]}</small><small>${o[3]?'🪙 '+o[3]+' เหรียญ':'ฟรี'}</small><button class="btn ${has?'alt':''}" onclick="wear(${i})" ${!has&&d.money<o[3]?'disabled':''}>${has?(d.outfit===i?'กำลังใส่':'สวมใส่'):'ซื้อชุด'}</button></article>`}).join('');
+$('tripGrid').innerHTML=trips.map((t,i)=>`<article class="item"><div class="emoji">${t[0]}</div><b>${t[1]}</b><small>${t[2]}</small><small>ค่าเดินทาง 🪙 ${t[3]}</small><button class="btn" onclick="travel(${i})" ${d.money<t[3]?'disabled':''}>ไปเที่ยว</button></article>`).join('');
+$('tripNotice').textContent='ไปเที่ยวมาแล้ว '+d.trips+' ครั้ง · ชุดที่ใส่อยู่: '+outfits[d.outfit][1];
+$('relationshipLock').classList.toggle('hide',d.level>=10);$('partnerArea').classList.toggle('hide',d.level<10);
+$('partnerGrid').innerHTML=partners.map((p,i)=>`<article class="partner-card ${d.partner===i?'selected':''}"><div class="emoji">${p[0]}</div><b>${p[1]}</b><small>${p[2]}</small><small>${p[3]}</small><button class="btn ${d.partner===i?'alt':''}" onclick="choosePartner(${i})">${d.partner===i?'คนพิเศษของคุณ':'ทำความรู้จัก'}</button></article>`).join('');
+if(d.partner!==null){let p=partners[d.partner];$('partnerStatus').textContent='💗 คนพิเศษ: '+p[1];$('partnerText').textContent=d.married?'คุณกับ '+p[1]+' แต่งงานกันแล้ว 💍':d.movedIn?'ตอนนี้ '+p[1]+' ย้ายมาอยู่กับคุณแล้ว!':'ลองชวน '+p[1]+' มาอยู่ด้วยกันเมื่อพร้อมนะ';$('moveInBtn').disabled=d.movedIn;$('moveInBtn').textContent=d.movedIn?'อยู่ด้วยกันแล้ว 💞':'🏡 ชวนมาอยู่ด้วยกัน';$('familyActions').classList.toggle('hide',!d.movedIn);let aff=d.affinity[chatKey(d.partner)]||0;$('familyAffinity').textContent='ความสนิท '+aff+'/100';$('familyStage').textContent=d.married?'👨‍👩‍👧 ครอบครัวของเรา':'💞 ชีวิตคู่';$('familyStory').textContent=d.married?'ใช้เวลาสร้างครอบครัวและดูแลเจ้าตัวน้อยไปด้วยกัน':d.children.length?'บ้านของเราเริ่มอบอุ่นขึ้นแล้ว':'คุยกันให้สนิท แล้วจัดงานแต่งงานเมื่อพร้อมนะ';$('marryBtn').disabled=d.married||aff<10;$('marryBtn').textContent=d.married?'แต่งงานแล้ว ✓':aff<10?'💍 คุยกันให้สนิทก่อน ('+aff+'/10)':'💍 จัดงานแต่งงาน';$('childBtn').disabled=!d.married||d.children.length>=2;$('childBtn').textContent=d.children.length>=2?'มีสมาชิกตัวน้อยครบ 2 คนแล้ว':'🍼 ต้อนรับสมาชิกตัวน้อย';$('childrenList').innerHTML=d.children.map((c,i)=>`<article class="item"><div class="emoji">${c.emoji}</div><b>${c.name}</b><small>สมาชิกคนที่ ${i+1} ของครอบครัว</small></article>`).join('')}else{$('partnerStatus').textContent='ยังไม่มีคนพิเศษ';$('partnerText').textContent='เลือกคนที่อยากทำความรู้จักได้เลย';$('moveInBtn').disabled=true;$('familyActions').classList.add('hide')}
+$('homeTitle').textContent=d.married?'บ้านของ '+d.player+' และครอบครัว':d.movedIn?'บ้านของ '+d.player+' และคนพิเศษ':'บ้านหลังเล็กแสนอบอุ่น';$('homeText').textContent=d.married?'บ้านที่เต็มไปด้วยความรักและเสียงหัวเราะ':'บ้านหลังแรกของคุณกับเจ้าเหมียว';$('homeFamily').textContent=starter[d.cat].emoji+(d.movedIn?' 💗 🧑':'')+(d.children.length?' '+d.children.map(c=>c.emoji).join(' '):'');
+$('homeUpgrades').innerHTML=upgrades.map((u,i)=>{let has=d.upgrades.includes(i);return `<article class="item"><div class="emoji">${u[0]}</div><b>${u[1]}</b><small>${u[2]} เหรียญ</small><button class="btn" onclick="upgrade(${i})" ${has||d.money<u[2]?'disabled':''}>${has?'ซื้อแล้ว ✓':'ตกแต่งบ้าน'}</button></article>`}).join('');
+renderChat();
+save();
+}
+function chatKey(i){return 'character_'+i}
+function renderChat(){
+ const roster=$('chatRoster'); if(!roster)return;
+ roster.innerHTML=partners.map((p,i)=>`<button class="chat-person ${activeChat===i?'active':''}" onclick="selectChat(${i})"><span class="avatar" aria-hidden="true" title="${p[1]}"></span><span><b>${p[1]}</b><small>${p[2]}</small></span></button>`).join('');
+ const p=partners[activeChat]; $('chatCharacterName').textContent=p[1]; $('chatCharacterMood').textContent=p[2]+' · '+p[3];
+ const score=d.affinity[chatKey(activeChat)]||0; $('affinityLabel').textContent='♡ '+score+' / 100'; $('affinityBar').style.width=score+'%';
+ const log=$('chatLog'); log.innerHTML='';
+ let history=d.chatHistory[chatKey(activeChat)]||[];
+ if(!history.length){appendBubble('them',firstGreeting(activeChat), 'เริ่มบทสนทนา');}
+ else history.forEach(m=>appendBubble(m.role,m.text,m.time,false));
+ log.scrollTop=log.scrollHeight;
+}
+function appendBubble(role,text,time,saveToHistory=true){
+ const log=$('chatLog'); if(!log)return;
+ const wrap=document.createElement('div'); wrap.className='bubble '+(role==='me'?'me':'them');
+ const body=document.createElement('div'); body.textContent=text; wrap.appendChild(body);
+ if(time){const stamp=document.createElement('small');stamp.textContent=time;wrap.appendChild(stamp)}
+ log.appendChild(wrap);log.scrollTop=log.scrollHeight;
+}
+function firstGreeting(i){
+ const p=partners[i], name=p[1];
+ const greetings={
+ 'Seishiro Nagi':'อืม... มาแล้วเหรอ กำลังเล่นเกมอยู่พอดี มานั่งข้าง ๆ กันไหม? 🎮',
+ 'Michael Kaiser':'ในที่สุดก็มาหาฉันจนได้สินะ วันนี้มีเรื่องอะไรจะเล่าให้ Kaiser คนนี้ฟังล่ะ? 🌹',
+ 'Megumi Fushiguro':'สวัสดี... วันนี้เป็นยังไงบ้าง? ถ้ามีอะไรอยากเล่าก็พูดมาได้',
+ 'Ryomen Sukuna':'หึ กล้ามารบกวนฉันถึงที่เลยหรือ? ว่ามาสิ มีเรื่องอะไร',
+ 'Satoru Gojo':'โย่ว! มาแล้วเหรอ~ วันนี้มีขนมมาฝากฉันหรือเปล่า? 😎',
+ 'Kento Nanami':'สวัสดีครับ วันนี้จัดการธุระเรียบร้อยดีไหม อย่าลืมพักด้วยนะ',
+ 'Suguru Geto':'ยินดีที่ได้พบกันอีก วันนี้มีเรื่องอะไรในใจหรือเปล่า?',
+ 'Giyu Tomioka':'...สวัสดี มีอะไรหรือเปล่า ฉันฟังอยู่',
+ 'Kyojuro Rengoku':'สวัสดี! วันนี้ก็ทำให้เต็มที่นะ! กินข้าวหรือยัง?',
+ 'Mitsuri Kanroji':'อ๊ะ! มาแล้วเหรอ ดีใจจังเลย! วันนี้เป็นยังไงบ้าง? 💗',
+ 'Tengen Uzui':'มาแล้วสินะ! วันนี้เราต้องทำอะไรที่โดดเด่นกันหน่อยแล้ว!',
+ 'Noel Noa':'สวัสดี มีเรื่องที่ต้องการปรึกษาหรือไม่?',
+ 'Chris Prince':'พร้อมดูแลตัวเองให้ดีที่สุดหรือยัง? วันนี้มีเป้าหมายอะไร?',
+ 'Rin Itoshi':'มีอะไรก็พูดมา ฉันกำลังฟัง',
+ 'Meguru Bachira':'เฮ้! วันนี้ไปหาอะไรสนุก ๆ ทำกันไหม?',
+ 'Yuta Okkotsu':'สวัสดีครับ ดีใจที่ได้คุยกันนะ วันนี้สบายดีไหม?',
+ 'Shoko Ieiri':'ไง วันนี้พักผ่อนบ้างหรือยัง อย่าหักโหมล่ะ',
+ 'Nobara Kugisaki':'ว่าไง! วันนี้มีลุคสวย ๆ หรือเรื่องเมาท์อะไรมาเล่าไหม?',
+ 'Shinobu Kocho':'ยินดีต้อนรับค่ะ วันนี้มีเรื่องอะไรให้ช่วยไหมคะ?'
+ };
+ return greetings[name]||`สวัสดี ${d.player||'คุณ'} วันนี้อยากคุยเรื่องอะไรกับฉันเหรอ?`;
+}
+function localReply(i,msg){
+ const p=partners[i], name=p[1], t=msg.toLowerCase();
+ const has=(...words)=>words.some(w=>t.includes(w));
+ const styles={
+ 'Seishiro Nagi':{
+  love:'เอ๋... พูดแบบนั้นแล้วฉันก็เขินนะ ขออยู่ใกล้ ๆ อีกหน่อยได้ไหม',
+  sad:'เหนื่อยเหรอ... มาพักข้าง ๆ ฉันก่อนก็ได้ ไม่ต้องฝืนหรอก',
+  date:'ไปสิ แต่ขอที่ที่เดินไม่เยอะนะ... แล้วแวะเล่นเกมด้วยกันด้วย',
+  generic:`อืม เรื่อง${msg}เหรอ... เล่าอีกหน่อยสิ ฉันอยากฟัง แม้จะขี้เกียจก็เถอะ`
+ },
+ 'Michael Kaiser':{
+  love:'หึ... รสนิยมดีนี่ที่เลือกพูดกับฉันแบบนี้ ฉันเองก็อยากใช้เวลากับเธอเหมือนกัน 🌹',
+  sad:'ใครทำให้เธอรู้สึกแย่กัน? ไม่ต้องเก็บไว้คนเดียว เล่าให้ฉันฟังสิ',
+  date:'แน่นอนสิ ฉันจะเลือกร้านที่พิเศษที่สุดให้เธอเอง',
+  generic:`น่าสนใจ... แล้วเธออยากให้เรื่อง${msg}จบลงแบบไหนล่ะ?`
+ },
+ 'Megumi Fushiguro':{
+  love:'...ขอบคุณนะ ฉันอาจไม่ค่อยเก่งเรื่องพูด แต่ฉันดีใจที่ได้อยู่กับเธอ',
+  sad:'อย่าฝืนเลย ถ้าอยากเล่าฉันก็ฟัง หรือจะนั่งเงียบ ๆ ด้วยกันก็ได้',
+  date:'สวนเงียบ ๆ น่าจะดีนะ ถ้าเธออยากไป ฉันไปด้วย',
+  generic:`เข้าใจแล้ว... แล้วเธอคิดยังไงกับเรื่องนี้?`
+ },
+ 'Ryomen Sukuna':{
+  love:'หึ กล้าพูดตรง ๆ ดี... ทำให้ฉันสนใจขึ้นมาแล้วสิ',
+  sad:'อย่ามัวแต่จมอยู่กับความรู้สึกนั้น ลุกขึ้นมา แล้วบอกฉันว่าเกิดอะไรขึ้น',
+  date:'ถ้าฉันยอมไปด้วย ก็ถือว่าเป็นวันพิเศษของเธอแล้วล่ะ',
+  generic:`เรื่อง${msg}งั้นหรือ? อธิบายมาให้ชัดกว่านี้สิ`
+ }
+ };
+ const custom=styles[name]||{};
+ if(has('เหนื่อย','เครียด','ท้อ','เศร้า','ร้องไห้','ไม่ไหว','เสียใจ'))return custom.sad||'วันนี้คงหนักน่าดูเลยนะ อยากเล่าให้ฉันฟังไหม? ฉันอยู่ตรงนี้และพร้อมฟังเสมอ';
+ if(has('รัก','ชอบ','คิดถึง','miss you','love','แฟน'))return custom.love||'ฉันดีใจนะที่เธอบอกความรู้สึกนี้กับฉัน... ขออยู่คุยด้วยอีกสักพักได้ไหม? 💗';
+ if(has('เที่ยว','เดต','ไปด้วยกัน','คาเฟ่','สวน','ดูหนัง'))return custom.date||'ฟังดูดีเลย! อยากไปที่ไหนเป็นพิเศษไหม เราลองวางแผนด้วยกันนะ';
+ if(has('แมว','น้อง','เหมียว','โมจิ','คุโระ','มิลค์','พุดดิ้ง'))return 'เจ้าเหมียวน่ารักจริง ๆ นะ ฝากลูบหัวแทนฉันด้วย แล้ววันนี้น้องซนหรือเปล่า? 🐈';
+ if(has('งาน','ทำงาน','เงิน','เลเวล','level','เรียน','สอบ'))return 'อย่าลืมแบ่งเวลาพักด้วยนะ ค่อย ๆ ทำทีละอย่างก็ได้ ฉันเชื่อว่าเธอทำได้';
+ if(has('ขอบคุณ','แต๊ง','thanks'))return 'ไม่เป็นไรเลย ไว้มาเล่าให้ฉันฟังอีกนะ';
+ if(has('สวัสดี','หวัดดี','hello','hi'))return `สวัสดีอีกครั้งนะ ${d.player||''} วันนี้มีอะไรอยากเล่าให้ฉันฟังไหม?`;
+ return custom.generic||`อืม... เรื่อง “${msg}” สินะ เล่าเพิ่มอีกหน่อยได้ไหม? ฉันอยากเข้าใจมุมมองของเธอให้มากขึ้น`;
+}
+async function sendChat(text){
+ text=(text||'').trim();
+ if(!text||chatSending)return;
+ const characterIndex=activeChat, key=chatKey(characterIndex);
+ const history=d.chatHistory[key]||(d.chatHistory[key]=[]);
+ const now=new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+ const sendButton=$('chatSendButton');
+ chatSending=true;
+ if(sendButton){sendButton.disabled=true;sendButton.textContent='กำลังส่ง…';}
+ try{
+  history.push({role:'me',text,time:now});
+  appendBubble('me',text,now);
+  $('chatInput').value='';
+  let reply='';
+  if(CHAT_API_ENDPOINT){
+   try{
+    const response=await fetch(CHAT_API_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({character:partners[characterIndex][1],series:partners[characterIndex][2],personality:partners[characterIndex][3],player:d.player,message:text,history:history.slice(-12)})});
+    if(!response.ok)throw new Error('เชื่อมต่อไม่สำเร็จ');
+    const data=await response.json();
+    reply=data.reply||data.message||'';
+    if(!reply)throw new Error('ไม่ได้รับข้อความตอบกลับ');
+   }catch(err){
+    reply='ตอนนี้เชื่อมต่อผู้ช่วย AI ไม่สำเร็จนะ ลองใหม่อีกครั้งได้ไหม? (ระบบตอบกลับสำรอง: '+localReply(characterIndex,text)+')';
+   }
+  }else{
+   await new Promise(r=>setTimeout(r,350));
+   reply=localReply(characterIndex,text);
+  }
+  const replyTime=new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+  history.push({role:'them',text:reply,time:replyTime});
+  d.affinity[key]=Math.min(100,(d.affinity[key]||0)+1+(text.length>25?1:0));
+  if(activeChat===characterIndex){
+   appendBubble('them',reply,replyTime);
+   $('affinityLabel').textContent='♡ '+d.affinity[key]+' / 100';
+   $('affinityBar').style.width=d.affinity[key]+'%';
+  }
+  save();
+ }catch(err){
+  alert('ส่งข้อความไม่สำเร็จ กรุณาลองกดส่งอีกครั้ง');
+ }finally{
+  chatSending=false;
+  if(sendButton){sendButton.disabled=false;sendButton.textContent='ส่ง ➤';}
+ }
+}
+function selectChat(i){activeChat=i;renderChat()}
+function quickChat(text){sendChat(text)}
+let chatSending=false;
+function submitChatMessage(e){
+ if(e)e.preventDefault();
+ if(chatSending)return false;
+ const input=$('chatInput');
+ const message=input.value.trim();
+ if(!message){input.focus();return false;}
+ sendChat(message);
+ return false;
+}
+$('chatForm').addEventListener('submit',submitChatMessage);
+$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submitChatMessage(e)}});
+function work(){if(d.level>=100)return say('คุณเป็นมหาเศรษฐีระดับ 100 แล้ว! 👑');let j=currentJob();d.money+=j[3];d.jobCount++;addExp(25);say('ทำงานสำเร็จ! ได้รับ '+j[3]+' เหรียญ และ 25 EXP 💼');render()}
+function wear(i){if(!d.ownedOutfits.includes(i)){let o=outfits[i];if(d.money<o[3])return say('เงินยังไม่พอซื้อชุดนี้นะ');d.money-=o[3];d.ownedOutfits.push(i)}d.outfit=i;say('เปลี่ยนเป็น'+outfits[i][1]+'แล้ว! ✨');render()}
+function travel(i){let t=trips[i];if(d.money<t[3])return say('เงินไม่พอค่าเดินทางนะ');d.money-=t[3];d.trips++;addExp(8);$('tripNotice').textContent='วันนี้ไป'+t[1]+'กับ'+starter[d.cat].name+' สนุกมาก! '+t[0];say('เที่ยว '+t[1]+' อย่างมีความสุข! ได้ 8 EXP');render()}
+function choosePartner(i){if(d.level<10)return;if(d.married&&d.partner!==i)return say('ตอนนี้คุณมีครอบครัวแล้ว ดูแลความสัมพันธ์นี้ให้ดีนะ 💗');d.partner=i;d.movedIn=false;say('คุณเริ่มทำความรู้จักกับ '+partners[i][1]+' แล้ว 💗');render()}
+function moveIn(){if(d.partner===null||d.movedIn)return;d.movedIn=true;addExp(30);say('ยินดีด้วย! '+partners[d.partner][1]+' ย้ายมาอยู่ด้วยกันแล้ว 🏡💞');render()}
+function coupleActivity(kind){if(d.partner===null||!d.movedIn)return;const scenes=[partners[d.partner][1]+' ชวนคุณทำอาหารมื้อพิเศษด้วยกัน ระหว่างนั้นก็แอบชิมวัตถุดิบให้กัน 🍳',partners[d.partner][1]+' นั่งดูอนิเมะข้าง ๆ คุณ พร้อมผ้าห่มผืนใหญ่และขนมเต็มโต๊ะ 🎬',partners[d.partner][1]+' พาคุณเดินเล่นใต้ต้นซากุระและถ่ายรูปคู่กัน 🌸',partners[d.partner][1]+' ช่วยคุณให้อาหารและแปรงขนเจ้าเหมียวอย่างตั้งใจ 🐈'];const key=chatKey(d.partner);d.affinity[key]=Math.min(100,(d.affinity[key]||0)+3);addExp(5);say(scenes[kind]+' ความสนิท +3 💗');render()}
+function marryPartner(){if(d.partner===null||!d.movedIn||d.married)return;let aff=d.affinity[chatKey(d.partner)]||0;if(aff<10)return say('ลองพูดคุยและสร้างความสนิทอีกนิดนะ 💗');d.married=true;addExp(50);say('ยินดีด้วย! คุณกับ '+partners[d.partner][1]+' จัดงานแต่งงานแล้ว 💍🌸');render()}
+function welcomeChild(){if(!d.married||d.children.length>=2)return;const name=prompt('ตั้งชื่อสมาชิกตัวน้อยของครอบครัว 💕');if(!name||!name.trim())return;const emojis=['👶🏻','👶🏻'];d.children.push({name:name.trim().slice(0,16),emoji:emojis[d.children.length]});addExp(40);say('ยินดีต้อนรับ '+name.trim()+' สู่ครอบครัว MEOW MEOW! 🍼');render()}
+function upgrade(i){let u=upgrades[i];if(d.upgrades.includes(i)||d.money<u[2])return say('เงินไม่พอหรือซื้อของชิ้นนี้ไปแล้ว');d.money-=u[2];d.upgrades.push(i);say('ตกแต่งบ้านด้วย'+u[1]+'แล้ว 🌸');render()}
+function goStep(n){$('stepOne').classList.toggle('hide',n!==1);$('stepTwo').classList.toggle('hide',n!==2)}
+document.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>{chosenCat=Number(b.dataset.cat);document.querySelectorAll('[data-cat]').forEach(x=>x.classList.toggle('selected',x===b))}));
+function startGame(){let name=$('playerInput').value.trim(),gender=$('genderInput').value;if(!name){alert('กรุณาใส่ชื่อของคุณก่อนนะ');return}if(!gender){alert('กรุณาเลือกเพศ หรือเลือกไม่ระบุ');return}d=fresh();d.setup=true;d.player=name;d.gender=gender;d.cat=chosenCat;$('setup').classList.add('hide');say('ยินดีต้อนรับ '+name+' และ '+starter[chosenCat].name+'! ชีวิตใหม่เริ่มแล้ว 🌸');render()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))}));
+function resetGame(){if(!confirm('เริ่มเกมใหม่หรือไม่? ข้อมูลเดิมจะถูกลบ'))return;localStorage.removeItem('meowLifeSave');d=fresh();chosenCat=0;$('setup').classList.remove('hide');$('playerInput').value='';$('genderInput').value='';goStep(1);render()}
+if(d.setup){$('setup').classList.add('hide')}else{$('setup').classList.remove('hide')}
+render();
+</script>
+</body>
+</html>
